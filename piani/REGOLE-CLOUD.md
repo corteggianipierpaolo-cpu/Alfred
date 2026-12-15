@@ -95,3 +95,9 @@ Ogni attività «Clipping cloud · …» legge questo file per primo. Vale più 
 
 ## Scelta campagne: YouTube (Pier, 15/12)
 - Preferire le campagne che pagano anche YouTube. Lo scout le mette per prime. Vedi il bonus in PRIORITA.md.
+
+## Segnale per Gemini (Pier, 15/12/2026 18:45)
+- Gemini è la riserva quando Claude non ha credito. Legge il repo Alfred e segue GEMINI.md. Non pubblica, non invia, non si iscrive.
+- **Ogni attività cloud, se capisce che non riesce a finire il giro (credito in esaurimento, limite settimanale vicino, errore di quota) o che il prossimo giro salterà, PRIMA di fermarsi scrive il segnale** in `SEGNALE-GEMINI.md` nella cartella principale del repo Alfred (branch main): `STATO: FERMO`, «Da», «Fino a» (ora di Roma, stima) e l'elenco delle attività che Gemini deve fare, con i file utili. Il passaggio vale come unico file di aggiornamento di quel momento.
+- Quando Claude riprende (il primo giro che parte con credito), legge SEGNALE-GEMINI.md: se c'è `STATO: FERMO`, lo rimette a `STATO: ATTIVO` con «nessuna» e riprende il lavoro da dove si era fermato.
+- Mac spento non conta: il segnale riguarda solo il credito di Claude.

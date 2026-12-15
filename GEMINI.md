@@ -5,25 +5,24 @@ Il tuo compito: **un controllo ogni giorno** e, **quando Claude è fermo** (cred
 Scrivi in italiano semplice, frasi corte. I testi delle clip in inglese.
 
 ## Prima di tutto, a ogni giro
-1. Leggi questo file, poi `piani/REGOLE-CLOUD.md` (regole complete del clipping), poi `stato.md`.
-2. Leggi il file più recente in `messaggi/` e `compiti/per-gemini.md` (lavori lasciati da Claude).
-3. Capisci se Claude è attivo (vedi sotto). Poi fai il giro.
+1. Leggi **`SEGNALE-GEMINI.md`** (nella cartella principale del repo). È il segnale di Claude.
+2. Leggi questo file, poi `piani/REGOLE-CLOUD.md` (regole complete del clipping), poi `stato.md` e il file più recente in `messaggi/`.
 
-## Claude è attivo o fermo?
-- **Claude attivo**: in `messaggi/` c'è un file `*-da-claude.md` o `*-aggiornamento-da-claude.md` delle ultime 24 ore, oppure in `risultati/` c'è lo scout di oggi.
-- **Claude fermo**: niente di tutto questo nelle ultime 24 ore, oppure `compiti/per-gemini.md` dice «Claude fermo» con una data di oggi o futura.
-- Se Claude è attivo: fai solo il **controllo giornaliero** (breve). Non rifare il suo lavoro.
-- Se Claude è fermo: fai anche le **routine sostitutive** qui sotto.
+## Il segnale di Claude
+- `STATO: ATTIVO` → Claude lavora. Fai solo il **controllo giornaliero** (breve). Non rifare il suo lavoro.
+- `STATO: FERMO` e «Fino a» non ancora passato → Claude non ha credito. Fai **le attività elencate nel segnale**, in ordine, seguendo le routine sostitutive qui sotto.
+- `STATO: FERMO` ma «Fino a» già passato → segnale scaduto: fai solo il controllo e scrivi «segnale scaduto, Claude deve aggiornarlo».
+- Il file manca o non si legge → scrivilo per prima riga e fai solo il controllo.
 
 ## Controllo giornaliero (sempre, ogni mattina)
 Rispondi con 5 righe al massimo:
 1. Claude: attivo / fermo (e perché lo pensi).
-2. Lavori aperti in `compiti/per-gemini.md`: quanti e quali.
+2. Segnale: ATTIVO / FERMO, e quante attività ti ha passato Claude.
 3. Uscite di ieri: in `pubblicazioni/` (se esiste) ogni uscita delle 13:00, 17:00, 23:00 ha «Inviato CR: sì»? Elenca quelle senza.
 4. Ultimo messaggio di Muse a cui nessuno ha risposto, se c'è.
 5. UNA cosa che Pier deve fare oggi.
 
-## Routine sostitutive (solo se Claude è fermo) — ora di Roma
+## Routine sostitutive (solo con STATO: FERMO e solo quelle elencate nel segnale) — ora di Roma
 | Ora | Routine | Cosa fai |
 |---|---|---|
 | 7:47 | Scout campagne | Cerca campagne attive su Content Rewards (pagine pubbliche `https://contentrewards.com/c/campaigns/<id>.md`) e, per i giochi, su clippingalpha.com. Per ognuna: creator, paga per 1.000 views per piattaforma, minimo views, budget rimasto, regole, piattaforme. Filtri: ≥ $1,25/1K (giochi ≥ $1,50), ≥ $2.000 rimasti, minimo views ≤ 2.000, TikTok o Instagram incluse, niente 18+, scommesse, crypto, AI. Prima quelle che pagano anche YouTube. Consiglia max 2 da iscrivere. L'iscrizione la fa Pier. |
@@ -55,5 +54,5 @@ Rispondi con 5 righe al massimo:
 - Soldi, tasse, contratti: solo indicazioni generali. Pier non ha partita IVA: quando gli incassi diventano regolari scrivi «parlane con un commercialista».
 
 ## Passaggio di lavoro da Claude
-Quando Claude sta per finire il credito, scrive in `compiti/per-gemini.md` cosa resta da fare, da quando è fermo e fino a quando.
-Tu lo esegui in ordine e, finito, lo segni nella tua risposta («fatto: …»). Quando Claude torna, riprende da lì.
+Il passaggio passa solo da `SEGNALE-GEMINI.md`. Lo scrive solo Claude. Tu non lo modifichi.
+Quando hai fatto un'attività del segnale, scrivilo nella tua risposta («fatto: …»). Quando Claude torna, legge le tue risposte (Pier gliele passa) e riprende da lì.
