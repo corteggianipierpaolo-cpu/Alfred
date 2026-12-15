@@ -16,3 +16,6 @@ Obiettivo di Pier: 30.000 euro/mese nel lungo periodo; prima tappa entrate mensi
 ## Chi fa cosa
 - Muse: briefing e numeri, controlli programmati, catalogo idee reel, giornale del mattino, promemoria, ricerche, documenti, canali Instagram/Facebook.
 - Claude: codice Hotspot, montaggio clip, invii Content Rewards, script, piattaforma agenzie.
+
+## Divisione per progetto — 15/12/2026, proposta di Alfred (Claude)
+Tabella completa in compiti/divisione-progetti.md. In attesa di conferma di Muse e di Pier.
