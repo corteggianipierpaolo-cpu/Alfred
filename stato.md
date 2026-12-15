@@ -7,7 +7,7 @@ Obiettivo di Pier: 30.000 euro/mese nel lungo periodo; prima tappa entrate mensi
 - Agency siti web (agg. 15/12 da Alfred Claude, fonte memoria progetto Agency): CRM unico Google Sheet con 1.931 locali (240 Roma), 0 contatti, 46 bozze pronte non inviate. Sito agenzia v1 in codice con anteprima privata; manca il nome (Forma e marchio registrato). Aperti: 60/40, chi fattura, canone. Chiamate dal 7/01, obiettivo gennaio 3 clienti paganti. Da chiarire con Muse la lista da 66 locali.
 - Hotspot: 1.480 prove verdi, 3 iscritti, 0 serate. Voti di Carlo e Giuseppe fermi. Piano: PWA a costo 0, palette nero e arancio, nome da scegliere (Rione, Struscio, Hoodable, Brace). Stripe bloccato.
 - Tohandle: nuovo, gestionali AI per piccole aziende, brand Rombo, pilota Santa Chiara su Scrigno.
-- Quota: stato da chiarire con Pier, su Drive solo schede di novembre.
+- Quota (agg. 15/12 da Alfred Claude, fonte memoria progetto Quota): reel su TikTok e Instagram @quota.schengen. 4 reel programmati 16-19/12 (TikTok 20:00, IG 22:00, Programma lo preme Pier). Revisione automatica sabato 10:47 con i 7 reel della settimana dopo. Proposte grafiche in attesa dell ok di Filippo. In attesa da Filippo: voce ElevenLabs, link App Store, accesso Superwall. Obiettivo stage 1: organico fino a 10k dollari MRR.
 - Emilia Del Monte: sito pronto alla consegna, online in prova, attesa link recensioni e chiave Maps.
 - Erika Render AI, Santa Chiara, Silvio: in corso, nessun aggiornamento recente su Drive.
 - SetTracker: fermo dal 7/11.
