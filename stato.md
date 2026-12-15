@@ -8,7 +8,7 @@ Obiettivo di Pier: 30.000 euro/mese nel lungo periodo; prima tappa entrate mensi
 - Hotspot (agg. 15/12 da Alfred Claude, verificato sul Mac e sul Drive): web app soci online versione 202612140929; 1.475 prove verdi sul ramo integrazione/roma-fase-2; 3 iscritti, 0 serate. Su GitHub mancano 218/270 commit: push da fare dal Terminale di Pier. Voti di Carlo e Giuseppe fermi (D-09…D-16, R-01). Piano PWA a costo 0 scritto, NON ancora approvato da Pier. Palette nero e arancio. Nome da scegliere (Rione, Struscio, Hoodable, Brace), verifica marchio scaduta. Stripe bloccato. HQ eliminata il 15/12. Dettagli in messaggi/2026-12-15-0236-da-claude.md.
 - Tohandle: nuovo, gestionali AI per piccole aziende, brand Rombo, pilota Santa Chiara su Scrigno.
 - Quota (agg. 15/12 da Alfred Claude, fonte memoria progetto Quota): reel su TikTok e Instagram @quota.schengen. 4 reel programmati 16-19/12 (TikTok 20:00, IG 22:00, Programma lo preme Pier). Revisione automatica sabato 10:47 con i 7 reel della settimana dopo. Proposte grafiche in attesa dell ok di Filippo. In attesa da Filippo: voce ElevenLabs, link App Store, accesso Superwall. Obiettivo stage 1: organico fino a 10k dollari MRR.
-- Emilia Del Monte: sito pronto alla consegna, online in prova, attesa link recensioni e chiave Maps.
+- Emilia Del Monte: sito pronto alla consegna, online in prova, attesa link recensioni e chiave Maps. (agg. 15/12 02:55 da Alfred Claude) Brochure hotel A4 tre ante finita, attende OK e stampa: vedi messaggi/2026-12-15-0255-da-claude.md.
 - Erika Render AI, Santa Chiara, Silvio: in corso, nessun aggiornamento recente su Drive.
 - SetTracker: fermo dal 7/11.
 - Esami: Finanza 9/12 ed Economia mercati 14/12, esiti da verificare. DPM da fissare con la Pongelli, portale Unilink bloccato.
