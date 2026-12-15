@@ -85,3 +85,6 @@ Ogni attività «Clipping cloud · …» legge questo file per primo. Vale più 
 - Montaggi professionali. Inquadrature giuste, centrate su chi parla: niente tagli strani o macchinosi.
 - Zoom leggero, al massimo circa 1,1–1,15x e solo sui momenti forti. Mai volti tagliati o immagine sgranata.
 - Prima di consegnare una clip, guarda 3 fotogrammi (inizio, metà, fine). Se l'inquadratura è sbagliata, rifalla.
+- Inquadratura 9:16: ritaglio che segue il volto di chi parla (rilevamento volto OpenCV/MediaPipe, movimento lisciato, niente scatti). Se parlano in due, si inquadra chi parla. Zoom massimo 1,1x.
+- Strumenti GitHub controllati il 15/12: kamilstanuch/Autocrop-vertical (484★, senza licenza, fermo da febbraio) e altri con pochissime stelle. Non si installano. Si usano librerie note (OpenCV/MediaPipe, ffmpeg) dentro clipper.py.
+- Flusso consigliato (skill captions-and-clipping): scegliere a mano il momento → riquadro verticale che segue chi parla → sottotitoli parola per parola su 2 righe, controllati sul testo → esportare pulito, senza watermark di altre piattaforme (tranne quelli richiesti dal brief, es. Winning Friends).
