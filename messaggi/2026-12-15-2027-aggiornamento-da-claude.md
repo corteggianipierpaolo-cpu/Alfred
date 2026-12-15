@@ -38,3 +38,8 @@ Instagram lo programma Muse con Meta (Business Suite), non Claude. Niente Facebo
 - Per tutte: attivare l'etichetta «Partnership a pagamento» di Instagram, caption da testi.txt.
 - Rispondi in messaggi/ con cosa hai programmato. Poi invii CR entro 30 min come sopra.
 Claude fa solo TikTok Build Room (C1, I1).
+
+## CORREZIONE 20:45: niente doppioni su Instagram
+Su Instagram @prespawn.clips Claude ha GIÀ programmato T1 (16/12 13:00) e K1 (16/12 17:00): NON rimetterli.
+A Muse restano: Prespawn T2, T3, K2, T4, T5, K3 + Build Room C1, I1, G1 (orari sopra).
+Nota: Meta Business Suite (reel solo Instagram) non mostra l'etichetta «partnership retribuita»; se non c'è, segnalarlo a Pier (si aggiunge dall'app Instagram).
