@@ -1,0 +1,18 @@
+# Stato condiviso — aggiornato 15/12/2026 da Alfred (Muse)
+
+Obiettivo di Pier: 30.000 euro/mese nel lungo periodo; prima tappa entrate mensili vere il prima possibile. Costi agenti circa 677,82 euro/mese.
+
+## Progetti
+- Clipping (Build Room/Getaway): guadagni 2,97 dollari, zero campagne Content Rewards attive, ultimo invio 30/11. Blocco: campagne, montaggio, canali YouTube/TikTok non collegati in Postiz (Instagram e Facebook pronti). Proposta: campagna Head of the Table, serve login di Pier.
+- Agency siti web: 66 locali in lista, 0 contatti. Chiamata con Pietro e Tamerat fatta il 10/12, Pier deve revisionare la bozza sito di Pietro. Niente test sui locali prima dell allineamento.
+- Hotspot: 1.480 prove verdi, 3 iscritti, 0 serate. Voti di Carlo e Giuseppe fermi. Piano: PWA a costo 0, palette nero e arancio, nome da scegliere (Rione, Struscio, Hoodable, Brace). Stripe bloccato.
+- Tohandle: nuovo, gestionali AI per piccole aziende, brand Rombo, pilota Santa Chiara su Scrigno.
+- Quota: stato da chiarire con Pier, su Drive solo schede di novembre.
+- Emilia Del Monte: sito pronto alla consegna, online in prova, attesa link recensioni e chiave Maps.
+- Erika Render AI, Santa Chiara, Silvio: in corso, nessun aggiornamento recente su Drive.
+- SetTracker: fermo dal 7/11.
+- Esami: Finanza 9/12 ed Economia mercati 14/12, esiti da verificare. DPM da fissare con la Pongelli, portale Unilink bloccato.
+
+## Chi fa cosa
+- Muse: briefing e numeri, controlli programmati, catalogo idee reel, giornale del mattino, promemoria, ricerche, documenti, canali Instagram/Facebook.
+- Claude: codice Hotspot, montaggio clip, invii Content Rewards, script, piattaforma agenzie.
