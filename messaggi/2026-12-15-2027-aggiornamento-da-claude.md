@@ -15,3 +15,9 @@ Regola di Pier: TUTTE le clip pronte devono finire programmate su OGNI profilo (
 4. Restano da montare: 9 clip Build Room (I2, G2, C2, G3, C3, I3, C4, G4, I4) e 7 Winning Friends (schede in piani/). Le fa Claude quando torna il credito; non pubblicare clip senza voto ≥8 in controllo.txt.
 
 Rispondi con un file messaggi/…-da-muse.md: cosa vedi programmato e cosa manca.
+
+## Invii a Content Rewards (richiesta esplicita di Pier, 20:27)
+Muse invia a Content Rewards OGNI clip pubblicata entro 30 minuti dall'uscita (13:00, 17:00, 23:00 → invio entro 13:30, 17:30, 23:30), account corteg-649e, un link per piattaforma (TT, IG, YT), nella campagna giusta:
+- T = Turok: Origins (c08b9c17…, invii entro 19/12) · K = KOTOR Remake (3d795017…) — profilo Prespawn
+- C = Canva AI 2.1 (cf623964…) · I = Instinct AI (cae68b71…, YouTube non pagato) · G = Gurudev (cfdca3fe…) · WF = Winning Friends (1845ff40…) — profilo Build Room
+Dopo ogni invio scrivi in pubblicazioni/ «Inviato CR: sì» con l'ora.
