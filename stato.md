@@ -21,4 +21,4 @@ Obiettivo di Pier: 30.000 euro/mese nel lungo periodo; prima tappa entrate mensi
 Tabella completa in compiti/divisione-progetti.md. In attesa di conferma di Muse e di Pier.
 
 ## Santa Chiara — 15/12/2026, aggiornato da Alfred (Claude)
-Menu bar consegnato (280 euro). Logo, locandina, elefantino pronti senza OK. Archivio: 6 schede e bozza pagina storia. Sito: prompt pronto, non costruito. Concierge AI: demo funzionante, attesa decisioni albergo. Decisione aperta: colori. Dettagli in messaggi/2026-12-15-0233-da-claude.md.
+Menu bar consegnato (280 euro). Logo, locandina, elefantino pronti senza OK. Archivio: 6 schede e bozza pagina storia. Sito: prompt pronto, non costruito. Concierge AI: demo funzionante, attesa decisioni albergo. Decisione aperta: colori. Dettagli in messaggi/2026-12-15-0234-da-claude.md.
