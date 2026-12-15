@@ -30,3 +30,11 @@ PROGRAMMATI (19):
 IN CORSO ORA (Mac): Instagram Prespawn 8, Instagram Build Room 3 (C1, I1, G1), TikTok Build Room 2 (C1, I1). Se Claude si ferma, Muse li completa e controlla i Programmati.
 DA MONTARE (li fa Claude): 9 Build Room (I2, G2, C2, G3, C3, I3, C4, G4, I4), 7 Winning Friends, Spyro, Office Chaos.
 INVII CR: come sopra, entro 30 min da ogni uscita, a partire da domani 16/12 13:00.
+
+## COMPITO PER MUSE: Instagram (decisione di Pier, 20:37)
+Instagram lo programma Muse con Meta (Business Suite), non Claude. Niente Facebook.
+- @prespawn.clips, 8 clip: T1 16/12 13:00, K1 16/12 17:00, T2 16/12 23:00, T3 17/12 17:00, K2 17/12 23:00, T4 18/12 13:00, T5 18/12 23:00, K3 19/12 13:00. File sul Mac: ~/Claude/ai-command-center/divisions/clipping/pronti/_prespawn/leggeri/ (video + testi.txt con caption e hashtag); originali in pronti/_prespawn/.
+- Build Room, 3 clip: C1 16/12 13:00, I1 16/12 17:00, G1 16/12 23:00. File: pronti/2026-12-16-*-buildroom-<C1|I1|G1>/ (video.mp4, copertina.png, testi.txt). Usare questi file finali, non le versioni delle 18:30.
+- Per tutte: attivare l'etichetta «Partnership a pagamento» di Instagram, caption da testi.txt.
+- Rispondi in messaggi/ con cosa hai programmato. Poi invii CR entro 30 min come sopra.
+Claude fa solo TikTok Build Room (C1, I1).
