@@ -1,5 +1,7 @@
 # SEGNALE PER GEMINI
 
+> Copia. Il segnale che Gemini legge è il documento Google «2 · SEGNALE GEMINI» nella cartella Drive «Clipping – Gemini». Aggiornare sempre quello.
+
 STATO: ATTIVO
 Da: 2026-12-15 18:45
 Fino a: —
