@@ -11,6 +11,7 @@ Regola base: Muse = automazioni, controlli programmati, numeri, briefing, promem
 | Hotspot | Filo con Pier su nome e voti di Carlo e Giuseppe, promemoria decisioni | Codice e PWA (palette nero e arancio) | Scelta nome; sblocco Stripe |
 | Tohandle (brand Rombo, pilota Santa Chiara) | Ricerche concorrenti e prezzi, stato pilota | Logo, sfondi, prototipi e codice dei gestionali | Decisioni su prodotto e pilota |
 | Quota (reel @quota.schengen) | Numeri settimanali, promemoria post | Produzione reel sul Mac, revisione del sabato | OK prima di scrivere a Filippo; premere Programma |
+| Albergo Santa Chiara (grafica, archivio, sito, concierge AI) | Promemoria decisioni aperte (colori, prova demo), ricerche archivi esterni su richiesta | Grafica, sito, demo concierge, archivio, bozze preventivi, mail all'albergo (autorizzate da Pier) | Decisione colori; prova demo; OK preventivi e mail a terzi |
 | Render AI (Erika) | Niente: in pausa dal 14/12 | Niente: in pausa | Riattivarlo se vuole |
 | SetTracker | Niente: fermo dal 7/11 | Codice quando riparte | Decidere se riparte |
 | Esami (DPM, esiti) | Promemoria date, verifica esiti, Pongelli | Schemi di studio se chiesti | Sblocco Unilink |
