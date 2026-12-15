@@ -3,7 +3,7 @@
 Obiettivo di Pier: 30.000 euro/mese nel lungo periodo; prima tappa entrate mensili vere il prima possibile. Costi agenti circa 677,82 euro/mese.
 
 ## Progetti
-- Clipping (Build Room/Getaway): guadagni 2,97 dollari, zero campagne Content Rewards attive, ultimo invio 30/11. Blocco: campagne, montaggio, canali YouTube/TikTok non collegati in Postiz (Instagram e Facebook pronti). Proposta: campagna Head of the Table, serve login di Pier.
+- Clipping (Build Room/Getaway) (agg. 15/12 02:33 da Alfred Claude, decisioni di Pier): canali fermi. Guadagni 2,97 dollari. Iscrizione automatica approvata: max 2 campagne, almeno 1,25 $/1K views, budget rimasto almeno 2.000 $, Instagram e TikTok; la fa Muse dal suo browser (Chrome Build Room sul Mac scollegato). Prima da valutare: Gurudev Podcast. Head of the Table esclusa (paga solo sopra 10.000 views). YouTube Build Room a 0–1 views dal 2/12, probabile contenuto ripetitivo: TikTok e IG prima di YouTube; controllo Limitazioni in YouTube Studio chiesto a Muse.
 - Agency siti web (agg. 15/12 da Alfred Claude, fonte memoria progetto Agency): CRM unico Google Sheet con 1.931 locali (240 Roma), 0 contatti, 46 bozze pronte non inviate. Sito agenzia v1 in codice con anteprima privata; manca il nome (Forma e marchio registrato). Aperti: 60/40, chi fattura, canone. Chiamate dal 7/01, obiettivo gennaio 3 clienti paganti. Da chiarire con Muse la lista da 66 locali.
 - Hotspot: 1.480 prove verdi, 3 iscritti, 0 serate. Voti di Carlo e Giuseppe fermi. Piano: PWA a costo 0, palette nero e arancio, nome da scegliere (Rione, Struscio, Hoodable, Brace). Stripe bloccato.
 - Tohandle: nuovo, gestionali AI per piccole aziende, brand Rombo, pilota Santa Chiara su Scrigno.
