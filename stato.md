@@ -4,7 +4,7 @@ Obiettivo di Pier: 30.000 euro/mese nel lungo periodo; prima tappa entrate mensi
 
 ## Progetti
 - Clipping (Build Room/Getaway): guadagni 2,97 dollari, zero campagne Content Rewards attive, ultimo invio 30/11. Blocco: campagne, montaggio, canali YouTube/TikTok non collegati in Postiz (Instagram e Facebook pronti). Proposta: campagna Head of the Table, serve login di Pier.
-- Agency siti web: 66 locali in lista, 0 contatti. Chiamata con Pietro e Tamerat fatta il 10/12, Pier deve revisionare la bozza sito di Pietro. Niente test sui locali prima dell allineamento.
+- Agency siti web (agg. 15/12 da Alfred Claude, fonte memoria progetto Agency): CRM unico Google Sheet con 1.931 locali (240 Roma), 0 contatti, 46 bozze pronte non inviate. Sito agenzia v1 in codice con anteprima privata; manca il nome (Forma e marchio registrato). Aperti: 60/40, chi fattura, canone. Chiamate dal 7/01, obiettivo gennaio 3 clienti paganti. Da chiarire con Muse la lista da 66 locali.
 - Hotspot: 1.480 prove verdi, 3 iscritti, 0 serate. Voti di Carlo e Giuseppe fermi. Piano: PWA a costo 0, palette nero e arancio, nome da scegliere (Rione, Struscio, Hoodable, Brace). Stripe bloccato.
 - Tohandle: nuovo, gestionali AI per piccole aziende, brand Rombo, pilota Santa Chiara su Scrigno.
 - Quota: stato da chiarire con Pier, su Drive solo schede di novembre.
