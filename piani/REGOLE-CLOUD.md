@@ -4,7 +4,7 @@ Ogni attività «Clipping cloud · …» legge questo file per primo. Vale più 
 ## Chi siamo
 - Divisione Clipping di Pier Paolo. Due canali, mai mescolati:
   - **buildroom** = The Build Room (@buildroomclips su YouTube, TikTok, Instagram). Nicchia: business, AI, imprenditoria, podcast e interviste in inglese.
-  - **getaway** = Getaway Clips (YouTube @getaway_clips, TikTok e IG @getaway.clips). Nicchia: GTA 6 e streamer. Riparte solo con campagne GTA 6 su Content Rewards/Whop (permesso incluso). Nome del canale nel vecchio file tendenze «Stars Up Clips»: da verificare.
+  - **getaway** = **Prespawn Clips** dal 15/12 (YouTube @prespawnclips, Instagram @prespawn.clips, TikTok da rinominare in @prespawn.clips). Nicchia: giochi nuovi (trailer, materiale ufficiale, reazioni degli streamer) con campagne degli editori. Niente più GTA.
 - Testi delle clip in inglese. Report in italiano semplice, frasi corte.
 
 ## Come si guadagna
@@ -33,7 +33,7 @@ Ogni attività «Clipping cloud · …» legge questo file per primo. Vale più 
 
 ## Calendario e feed (Pier, 15/12/2026)
 - **Alternare** le clip tra campagne e creator: mai due clip di fila della stessa campagna/persona sullo stesso profilo. Ordine **vario**, non una rotazione fissa (es. non sempre A-B-C): cambia l'ordine ogni giorno e alterna anche il tipo di clip (numero, storia, opinione, consiglio).
-- **Copertine = sistema v4** (Pier, 15/12/2026, sostituisce «un solo modello»): una cornice fissa per canale (firma BR/GC in alto a sinistra, Poppins Black, crema + UNA parola gialla, barra di avanzamento sotto il titolo, 22% in basso vuoto; Prespawn/ex Getaway: Chakra Petch, staffe HUD e una parola lime, barra a segmenti viola) e **4 formati che ruotano**: TITOLO (storie), NUMERO (gancio con $ % K M), CITAZIONE (opinione netta), ETICHETTA (scontro, consiglio, domanda). Mai lo stesso formato due volte di fila, max 2 uguali nelle ultime 6, NUMERO solo con un numero vero. Max 2–5 parole (citazione fino a 7), faccia del creator visibile. Prima di proporre una copertina, guardala accanto alle ultime 6 del profilo (griglia 3x2): se stona, rifalla.
+- **Copertine = sistema v4** (Pier, 15/12/2026, sostituisce «un solo modello»): una cornice fissa per canale (firma BR/GC in alto a sinistra, titoli Poppins Black con ombra dura, crema + parola chiave in evidenziatore giallo, «with Ospite» in Instrument Serif corsivo, sottotitoli Montserrat Black, barra di avanzamento sotto il titolo, 22% in basso vuoto; Prespawn/ex Getaway: titoli Anton inclinati con ombra e bagliore viola, parola lime, sottotitoli Lilita One, HUD/nomi Chakra Petch, staffe HUD, barra a segmenti viola — v5 del 15/12, 3 font per canale) e **4 formati che ruotano**: TITOLO (storie), NUMERO (gancio con $ % K M), CITAZIONE (opinione netta), ETICHETTA (scontro, consiglio, domanda). Mai lo stesso formato due volte di fila, max 2 uguali nelle ultime 6, NUMERO solo con un numero vero. Max 2–5 parole (citazione fino a 7), faccia del creator visibile. Prima di proporre una copertina, guardala accanto alle ultime 6 del profilo (griglia 3x2): se stona, rifalla.
 - Brand bible dei due canali (Build Room + Prespawn): https://claude.ai/artifact/94NSoU6HHd3uWjbopBFgpS. Campagne che vietano loghi (es. Spyro): nella scheda `"senza_firma": true`. · esempi e codice in /mnt/project-files/brand-buildroom/ (generatore brand_v4.py; sul Mac `copertina.py` lo usa quando esiste `brand/v4/ATTIVO`).
 - Nella scheda di ogni clip scrivere: campagna, posizione nel calendario, testo copertina (2–5 parole, *parola* = gialla) e formato copertina.
 
@@ -52,6 +52,7 @@ Ogni attività «Clipping cloud · …» legge questo file per primo. Vale più 
 ## File (tutti in /mnt/project-files/cloud-agenti/)
 - OBIETTIVI.md: obiettivi settimanali e traguardo $100 entro il 31/01.
 - PRIORITA.md: algoritmo che divide gli slot tra campagne.
+- **CONCEPT.md: i 15 concept di clip (BR1–BR8, PS1–PS7) e lo stile di montaggio comune. Ogni scheda sceglie un concept e lo scrive (`concept: BR3`). Vale più del «Montaggio v3» su zoom e velocità: zoom max 1,1x, velocità 1,0x, niente numeri volanti ripetuti (Pier 15/12).**
 - STATO-CAMPAGNE.md: campagne attive e di riserva (lo aggiornano scout e Pier Paolo).
 - FONTI.md: creator a rotazione per canale, con prova del permesso.
 - campagne/AAAA-MM-GG.md (scout) · schede/AAAA-MM-GG.md (fonti, schede, calendario) · giudizi/AAAA-MM-GG.md (referenti) · report/settimana-AAAA-MM-GG.md (lunedì) · numeri/ (screenshot di YouTube Studio, TikTok, IG, Whop caricati da Pier Paolo).
@@ -61,10 +62,10 @@ Ogni attività «Clipping cloud · …» legge questo file per primo. Vale più 
 ## Getaway usa gli stessi metodi di Build Room (Pier, 15/12/2026)
 - Scout 7:47, schede 9:13, referenti, PRIORITA.md, rotazione e copertine valgono uguali per **getaway**. Ogni attività fa il giro per entrambi i canali, in sezioni separate.
 - Copertine Getaway: stesso generatore di Build Room con tema getaway (brand-buildroom/codice/brand/v4, `usa_tema("getaway")`: fondo #0B0B12, rosa #FF2E88, ciano #2DE2E6).
-- Getaway (Pier, 15/12/2026 14:00): le campagne GTA non rendono. Getaway passa alle **campagne dei giochi nuovi** (editori: trailer, prime immagini, materiale ufficiale, momenti di stream) e lascia GTA. Proposta del nome nuovo «The Respawn Room» in attesa del sì di Pier. Ricerca: /mnt/project-files/getaway/nuove-partnership-2026-12-15.md.
+- Getaway (Pier, 15/12/2026 14:00): le campagne GTA non rendono. Getaway passa alle **campagne dei giochi nuovi** (editori: trailer, prime immagini, materiale ufficiale, momenti di stream) e lascia GTA. Nome scelto da Pier: **Prespawn Clips** (niente «Room», è di Build Room). Ricerca: /mnt/project-files/getaway/nuove-partnership-2026-12-15.md.
 - Scout per getaway: oltre a Content Rewards, leggi ogni mattina https://clippingalpha.com/highest-paying-clipping-campaigns (campagne Gaming). Limiti: ≥ $1,50/1K su TikTok o YouTube, ≥ $2.000 rimasti, budget ≥ 50% intatto, niente 18+, scommesse o AI. Proponi sempre 2 campagne gaming di riserva.
 - Esclusa: GTA Bounty 749b47da (ragazze AI e «soldi facili», brief letto da Muse il 15/12).
-- Getaway attiva dal 15/12: Spyro A Realm Beyond (brief: /mnt/project-files/getaway/campagna-spyro.md). Per Spyro NIENTE loghi nel video e nessuna firma in copertina. Obiettivo Getaway: $50 al mese (OBIETTIVI.md). Preferire campagne gaming con meno di 150 clipper.
+- Prespawn attiva dal 15/12 con 4 campagne: Spyro A Realm Beyond (getaway/campagna-spyro.md), Star Wars KOTOR Remake e Turok: Origins (Reach, getaway/campagne-reach-kotor-turok.md; una violazione = fuori da tutte le campagne Reach), Office Chaos (getaway/campagna-office-chaos.md). Ritmo: 3 post al giorno 13/17/23, campagne alternate, max 1 clip per streamer al giorno, apertura forte nel primo secondo (frase più forte in testa o domanda risolta alla fine). Piano: schede/prespawn-settimana-2026-12-16.md. Per Spyro NIENTE loghi nel video e nessuna firma in copertina. Obiettivo Getaway: $50 al mese (OBIETTIVI.md). Preferire campagne gaming con meno di 150 clipper.
 
 ## Planner uscite: il registro comune della filiera (dal 15/12/2026)
 - Pagina: https://claude.ai/artifact/RBFtrvB5wBorFhJ8gUMu6W · slug `c3c9f1c3-38f8-4430-9a99-8511c922c9ff`. È il posto unico dove si vede ogni uscita dalla scheda ai soldi. Lo usano Pier Paolo, tutte le attività cloud e Alfred.
@@ -88,3 +89,9 @@ Ogni attività «Clipping cloud · …» legge questo file per primo. Vale più 
 - Inquadratura 9:16: ritaglio che segue il volto di chi parla (rilevamento volto OpenCV/MediaPipe, movimento lisciato, niente scatti). Se parlano in due, si inquadra chi parla. Zoom massimo 1,1x.
 - Strumenti GitHub controllati il 15/12: kamilstanuch/Autocrop-vertical (484★, senza licenza, fermo da febbraio) e altri con pochissime stelle. Non si installano. Si usano librerie note (OpenCV/MediaPipe, ffmpeg) dentro clipper.py.
 - Flusso consigliato (skill captions-and-clipping): scegliere a mano il momento → riquadro verticale che segue chi parla → sottotitoli parola per parola su 2 righe, controllati sul testo → esportare pulito, senza watermark di altre piattaforme (tranne quelli richiesti dal brief, es. Winning Friends).
+
+## YouTube sempre (15/12 15:00)
+- Ogni clip esce anche su YouTube, anche se la campagna non paga YouTube (es. Instinct AI paga solo TikTok e IG): serve alla crescita del canale. Nel planner il campo `nopaga` spiega perché quelle views non sono pagate. Restano valide le regole YouTube: max 1 clip al giorno per persona.
+
+## Scelta campagne: YouTube (Pier, 15/12)
+- Preferire le campagne che pagano anche YouTube. Lo scout le mette per prime. Vedi il bonus in PRIORITA.md.
