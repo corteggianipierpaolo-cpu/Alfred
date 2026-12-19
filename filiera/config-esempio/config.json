@@ -1,0 +1,29 @@
+{
+  "_leggimi": "Configurazione di UN cliente. Il codice non cambia tra clienti: cambia solo questo file. Niente password qui.",
+  "cartella_lavoro": "~/Claude/filiera-dati",
+  "da_programmare": "~/Claude/clipping/DA-PROGRAMMARE",
+  "whisper": "small.en",
+  "lingua_fonte": "en",
+  "ollama": {"url": "http://localhost:11434", "modello": "qwen3.5:9b", "temperatura": 0.4, "contesto": 16384},
+  "finestra_minuti": 8,
+  "limiti": {"per_episodio": 3, "per_settimana_campagna": 5},
+  "copertina_spostamento": 420,
+  "google_sheet": {"id": "", "token": "~/Claude/.secrets/sheets_token.json", "foglio": "Registro"},
+  "canali": {
+    "buildroom": {"nome": "The Build Room", "nome_file": "buildroom", "tema": "buildroom",
+                  "orari": ["13:00", "17:00", "23:00"], "font_ass": "Poppins Black", "colore_parola": "FFE600",
+                  "zoom_max": 1.1},
+    "getaway": {"nome": "Prespawn Clips", "nome_file": "prespawn", "tema": "getaway",
+                "orari": ["13:00", "17:00", "23:00"], "font_ass": "Chakra Petch", "colore_parola": "C8FF2E",
+                "zoom_max": 1.1}
+  },
+  "campagne": {
+    "gurudev": {"nome": "Gurudev", "canale": "buildroom", "sigla": "G", "permesso": true,
+                "hashtag": ["#artofliving", "#Gurudev", "#SriSri"],
+                "piattaforme": {"TikTok": "NO (vietato dalla campagna)", "Instagram": "pagata", "YouTube": "pagata"}},
+    "turok": {"nome": "Turok: Origins", "canale": "getaway", "sigla": "T", "permesso": true,
+              "hashtag": ["#turok", "#dinohunter", "#gaming"],
+              "regole": "Gameplay or streamer reaction to Turok only.",
+              "piattaforme": {"TikTok": "pagata", "Instagram": "pagata", "YouTube": "pagata"}}
+  }
+}
