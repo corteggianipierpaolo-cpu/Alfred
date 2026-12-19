@@ -6,6 +6,9 @@
     python3 clip.py scegli    coda/ordine.json         # l'AI locale propone le schede (solo file, niente video)
     python3 clip.py monta     coda/ordine.json [--schede schede.json]   # monta: schede di Claude o dell'AI locale
     python3 clip.py notte                              # tutti gli ordini in coda/ (lo lancia launchd)
+    python3 clip.py collegamenti                       # YouTube, Instagram, TikTok Studio, Content Rewards: validi?
+    python3 clip.py settimana [--davvero] [--da AAAA-MM-GG]   # il sabato: programma la settimana e scrive il resoconto
+    python3 clip.py uscite [--davvero]                 # ogni 5 min: Instagram all'orario + coda invii CR
 
 Opzione comune: --config percorso/config.json (default: config.json accanto a questo file).
 Non pubblica mai nulla: mette i file in DA-PROGRAMMARE/<giorno>/ORA_canale_CODICE.*
@@ -52,6 +55,7 @@ def lavora(c, ordine, schede=None, dal=None):
     risultati = []
     for s in schede[:quanti]:
         s.setdefault("canale", canale_id)
+        s["_campagna"] = ordine["campagna"]
         if s.get("_s") is None:                       # scheda scritta a mano/da Claude: tempi sui confini delle parole
             scegli.aggiusta_tempi(s, dati["parole"])
         giorno, ora = uscite.prossimo_posto(c, ordine, canale_id, dal)
@@ -161,6 +165,26 @@ def cmd_notte(c, a):
             (c["cartella_lavoro"] / "da-rivedere" / f"{p.stem}.errore.txt").write_text(traceback.format_exc())
 
 
+def cmd_collegamenti(c, a):
+    from clipper import collegamenti
+    for r in collegamenti.controlla_tutto(c):
+        print(f"{r['stato']:14} {r['canale']:10} {r['servizio']:16} {r['nota']}")
+
+
+def cmd_settimana(c, a):
+    from clipper import settimana
+    if a.da:
+        da = dt.date.fromisoformat(a.da)
+        print(settimana.programma(c, da, da + dt.timedelta(days=6), a.davvero))
+    else:
+        print(settimana.programma(c, davvero=a.davvero))
+
+
+def cmd_uscite(c, a):
+    from clipper import settimana
+    settimana.esci(c, a.davvero)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--config", default=str(Path(__file__).resolve().parent / "config.json"))
@@ -173,11 +197,18 @@ def main():
             p.add_argument("--schede", help="schede scritte da Claude (JSON, una o una lista)")
             p.add_argument("--dal", help="primo giorno utile AAAA-MM-GG (default: domani)")
     sub.add_parser("notte")
+    sub.add_parser("collegamenti")
+    p = sub.add_parser("settimana")
+    p.add_argument("--davvero", action="store_true", help="carica davvero (senza: solo prova e resoconto)")
+    p.add_argument("--da", help="domenica di inizio AAAA-MM-GG")
+    p = sub.add_parser("uscite")
+    p.add_argument("--davvero", action="store_true")
     a = ap.parse_args()
     controlla_strumenti()
     c = carica_config(a.config)
     {"stato": cmd_stato, "trascrivi": cmd_trascrivi, "scegli": cmd_scegli, "monta": cmd_monta,
-     "notte": cmd_notte}[a.cmd](c, a)
+     "notte": cmd_notte, "collegamenti": cmd_collegamenti, "settimana": cmd_settimana,
+     "uscite": cmd_uscite}[a.cmd](c, a)
 
 
 if __name__ == "__main__":

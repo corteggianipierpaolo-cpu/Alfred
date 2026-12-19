@@ -10,7 +10,7 @@ from .base import ffprobe, log
 
 def scrivi_testi(path, s, giorno, ora, camp):
     piat = camp.get("piattaforme", {"TikTok": "pagata", "Instagram": "pagata", "YouTube": "pagata"})
-    righe = [f"CODICE: {s['id']}", f"ORARIO: {giorno:%d/%m/%Y} {ora} (ora di Roma)", "PIATTAFORME:"]
+    righe = [f"CODICE: {s['id']}", f"CAMPAGNA: {s.get('_campagna', '')}", f"ORARIO: {giorno:%d/%m/%Y} {ora} (ora di Roma)", "PIATTAFORME:"]
     righe += [f"- {k}: {v}" for k, v in piat.items()]
     righe += ["", f"GANCIO: {s['gancio']}", "", "TITOLO YOUTUBE:", s["titolo_youtube"], "",
               "TITOLO TIKTOK / INSTAGRAM:", s["titolo_tiktok_ig"], "",
@@ -132,3 +132,41 @@ def registra(c, s, giorno, ora, camp, nota=""):
         except Exception as e:                       # il CSV resta: si ricarica dopo
             log(c, f"registro Google non aggiornato ({e}); righe salvate in registro.csv")
     return len(righe)
+
+
+def aggiorna_registro(c, giorno, ora, clip, piattaforma, stato, link=""):
+    """Mette stato e link sulla riga (data, ora, clip, piattaforma); se non c'è, la aggiunge. CSV + Google Sheet."""
+    data = giorno.strftime("%d/%m/%Y")
+    chiave = lambda r: (r[1], r[2], r[4], r[6].lower()) == (data, ora, clip, piattaforma.lower())
+    f = c["cartella_lavoro"] / "registro.csv"
+    righe = list(csv.reader(open(f, encoding="utf-8"))) if f.exists() else [COLONNE]
+    trovata = False
+    for r in righe[1:]:
+        if len(r) >= 9 and chiave(r):
+            r[7], r[8] = stato, link or r[8]
+            trovata = True
+    if not trovata:
+        sett = f"{giorno.isocalendar()[0]}-W{giorno.isocalendar()[1]:02d}"
+        righe.append([sett, data, ora, "", clip, "", piattaforma, stato, link, "", "", "", ""])
+    with open(f, "w", newline="", encoding="utf-8") as fh:
+        csv.writer(fh).writerows(righe)
+    g = c.get("google_sheet") or {}
+    if not (g.get("id") and g.get("token")):
+        return
+    try:
+        from google.oauth2.credentials import Credentials
+        from googleapiclient.discovery import build
+        sh = build("sheets", "v4", credentials=Credentials.from_authorized_user_file(
+            str(Path(g["token"]).expanduser())), cache_discovery=False).spreadsheets().values()
+        foglio = g.get("foglio", "Registro")
+        val = sh.get(spreadsheetId=g["id"], range=f"{foglio}!A1:M2000").execute().get("values", [])
+        for i, r in enumerate(val[1:], start=2):
+            r = r + [""] * (13 - len(r))
+            if chiave(r):
+                sh.update(spreadsheetId=g["id"], range=f"{foglio}!H{i}:I{i}", valueInputOption="USER_ENTERED",
+                          body={"values": [[stato, link or r[8]]]}).execute()
+                return
+        sh.append(spreadsheetId=g["id"], range=f"{foglio}!A1", valueInputOption="USER_ENTERED",
+                  body={"values": [righe[-1]]}).execute()
+    except Exception as e:
+        log(c, f"registro Google non aggiornato ({e})")

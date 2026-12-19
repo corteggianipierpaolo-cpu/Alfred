@@ -5,3 +5,4 @@ opencv-python-headless<5   # ritaglio sul volto e scelta copertina (la 5.x non h
 yt-dlp
 google-api-python-client   # solo se si collega il Google Sheet
 google-auth
+playwright             # controllo accessi TikTok Studio e Content Rewards nel Chrome dedicato

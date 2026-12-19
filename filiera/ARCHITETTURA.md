@@ -8,11 +8,11 @@ Tutto gira sul Mac mini, gratis. Pensato per essere venduto: un `config.json` pe
 |---|---|---|---|
 | 1 | Fonti | scarica il pezzo utile, trascrive parola per parola | fatto (`fonti.py`) |
 | 2 | Montaggio | momenti (AI locale o Claude), video 9:16, copertina, testi, controllo qualità | fatto (`clip.py`) |
-| 3 | Settimana | il sabato riempie i posti liberi fino al sabato dopo; segnala i buchi | posti e limiti fatti; resoconto del sabato da fare |
-| 4 | Collegamenti | controlla ogni giorno che gli accessi (YouTube, Meta, TikTok Studio, Content Rewards) siano validi; avvisa se scadono | da fare |
-| 5 | Programmazione | YouTube via API (orario di uscita), Instagram via API Meta, TikTok via TikTok Studio nel Chrome dedicato | da fare (riusa programma-blocco) |
-| 6 | Invii CR | manda il link a Content Rewards entro 30 min | esiste (`automazione/invii-cr`), da collegare |
-| 7 | Cruscotto | un posto solo con tutta la settimana: registro Google Sheet (+ planner) | righe «pronto» fatte; stati programmato/fatto da collegare |
+| 3 | Settimana | il sabato riempie i posti liberi fino al sabato dopo; segnala i buchi | fatto (`settimana`: resoconto, posti vuoti) |
+| 4 | Collegamenti | controlla ogni giorno che gli accessi (YouTube, Meta, TikTok Studio, Content Rewards) siano validi; avvisa se scadono | fatto (`collegamenti`, da provare sul Mac) |
+| 5 | Programmazione | YouTube via API (orario di uscita), Instagram via API Meta, TikTok via TikTok Studio nel Chrome dedicato | YouTube e Instagram fatti (da provare sul Mac); TikTok = lista per TikTok Studio |
+| 6 | Invii CR | manda il link a Content Rewards entro 30 min | esiste (`invia_cr.py`); la coda la riempie `settimana`/`uscite` |
+| 7 | Cruscotto | un posto solo con tutta la settimana: registro Google Sheet (+ planner) | registro: «pronto» e «programmato» + link; «fatto» lo scrive invia_cr |
 
 Ogni modulo legge e scrive solo file (cartella `DA-PROGRAMMARE/`, `filiera-dati/`, registro): si può lanciare
 da solo, da launchd o da Claude, e si può sostituire senza toccare gli altri.

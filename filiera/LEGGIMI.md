@@ -16,11 +16,8 @@ cd ~/Claude/filiera && python3 -m venv .venv && .venv/bin/pip install -r require
 cp config-esempio/config.json config.json # poi controllare percorsi, canali, campagne
 .venv/bin/python clip.py stato            # dice cosa c'è e cosa manca
 ```
-Avvio automatico ogni notte alle 23:30 (dopo le fonti della sera):
-```bash
-sed "s#UTENTE#$USER#g" launchd/it.filiera.notte.plist > ~/Library/LaunchAgents/it.filiera.notte.plist
-launchctl load ~/Library/LaunchAgents/it.filiera.notte.plist
-```
+Avvio automatico: vedi «La settimana» qui sotto (4 lavori launchd: notte 23:30, collegamenti 8:00,
+settimana sabato 10:00, uscite ogni 5 min).
 
 ## Come si usa
 Un **ordine** = una fonte. È un file JSON in `~/Claude/filiera-dati/coda/` (esempio in `esempi/`):
@@ -36,6 +33,27 @@ momenti all'AI locale, monta, controlla e mette le clip nel primo posto libero d
 3. `clip.py monta coda/ordine.json --schede schede.json [--dal 2026-12-21]`.
 
 **Misto:** `clip.py scegli coda/ordine.json` → l'AI locale propone, Claude corregge il file, poi `monta --schede`.
+
+## La settimana (regola del sabato) e i collegamenti
+- `clip.py collegamenti` (ogni giorno alle 8:00): controlla YouTube (token e canale giusto), Instagram (token Meta,
+  scadenza entro 7 giorni), TikTok Studio e Content Rewards (profilo Chrome dedicato: rimanda al login?).
+  Scrive `filiera-dati/COLLEGAMENTI.md` e manda una notifica sul Mac se qualcosa va rifatto.
+- `clip.py settimana` (prova) / `--davvero` (sabato alle 10:00): legge `DA-PROGRAMMARE` da domenica a sabato,
+  segna i posti vuoti, programma YouTube con l'API (privato fino all'orario), mette Instagram in uscita automatica,
+  prepara la lista TikTok Studio, riempie la coda di `invia_cr.py` (YouTube subito, Instagram all'uscita) e
+  aggiorna il registro (stato «programmato» + link). Resoconto unico: `filiera-dati/SETTIMANA-<domenica>.md`.
+- `clip.py uscite --davvero` (ogni 5 min): pubblica su Instagram le clip arrivate all'orario.
+- Accessi una volta (li fa Pier): token YouTube per canale, token Meta in un file JSON `{access_token, ig_user_id}`,
+  login nei profili Chrome `~/Claude/chrome-tiktok/<canale>` e `~/Claude/chrome-cr/<canale>`. Percorsi in `config.json`
+  alla voce `account` di ogni canale; `cr_id` di ogni campagna per gli invii.
+- TikTok: senza app approvata non c'è un'API gratuita per programmare. Per ora resta la lista per TikTok Studio.
+
+```bash
+for j in notte collegamenti settimana uscite; do
+  sed "s#UTENTE#$USER#g" launchd/it.filiera.$j.plist > ~/Library/LaunchAgents/it.filiera.$j.plist
+  launchctl load ~/Library/LaunchAgents/it.filiera.$j.plist
+done
+```
 
 ## Regole già nel codice
 - Max 3 clip per episodio, max 5 a settimana per campagna (`limiti` in config).

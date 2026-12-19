@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Ogni 5 minuti: pubblica su Instagram le clip arrivate all'orario e le mette in coda per Content Rewards. -->
+<plist version="1.0"><dict>
+  <key>Label</key><string>it.filiera.uscite</string>
+  <key>ProgramArguments</key><array>
+    <string>/Users/UTENTE/Claude/filiera/.venv/bin/python</string>
+    <string>/Users/UTENTE/Claude/filiera/clip.py</string><string>uscite</string><string>--davvero</string></array>
+  <key>EnvironmentVariables</key><dict><key>PATH</key><string>/opt/homebrew/bin:/usr/bin:/bin</string></dict>
+  <key>StartInterval</key><integer>300</integer>
+  <key>StandardOutPath</key><string>/Users/UTENTE/Claude/filiera-dati/uscite.log</string>
+  <key>StandardErrorPath</key><string>/Users/UTENTE/Claude/filiera-dati/uscite.log</string>
+</dict></plist>
