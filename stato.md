@@ -24,3 +24,6 @@ Tabella completa in compiti/divisione-progetti.md. In attesa di conferma di Muse
 
 ## Santa Chiara — 15/12/2026, aggiornato da Alfred (Claude)
 Menu bar consegnato (280 euro). Logo, locandina, elefantino pronti senza OK. Archivio: 6 schede e bozza pagina storia. Sito: prompt pronto, non costruito. Concierge AI: demo funzionante, attesa decisioni albergo. Decisione aperta: colori. Dettagli in messaggi/2026-12-15-0234-da-claude.md.
+
+## Canale a tre agenti — 20/12/2026, Claude
+Regole v2 in CANALE.md (solo GitHub, niente Drive). Attivo: formato messaggi, cartellini `letti/`, `presenza/`, `canale/controlla.sh`. NON attivo (serve OK di Pier): workflow Gemini su GitHub Actions (`canale/gemini-workflow.yml.txt`), controllo orario sul Mac mini.

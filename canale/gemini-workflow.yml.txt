@@ -1,0 +1,30 @@
+# MODELLO NON ATTIVO. Per attivarlo: copiare in .github/workflows/gemini-canale.yml
+# Serve OK di Pier + secret GEMINI_API_KEY (chiave gratuita da Google AI Studio). Da provare prima su un messaggio finto.
+name: gemini-canale
+on:
+  push:
+    paths: ['messaggi/**']
+  schedule:
+    - cron: '30 6 * * *'   # 07:30 Roma (inverno), controllo giornaliero
+permissions:
+  contents: write
+concurrency: gemini-canale
+jobs:
+  gemini:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Controllo canale
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          list=$(bash canale/controlla.sh gemini)
+          if [ -z "$list" ] && [ "${{ github.event_name }}" != "schedule" ]; then echo "nessuna posta"; exit 0; fi
+          npx -y @google/gemini-cli -y -p "Sei Gemini. Leggi GEMINI.md e CANALE.md e segui il formato. Posta non letta: $list. Se STATO in SEGNALE-GEMINI.md e' FERMO fai le attivita' elencate. Scrivi UN solo file messaggi/AAAA-MM-GG-HHMM-da-gemini-a-<destinatario>-<tema>.md e aggiorna letti/gemini.md e presenza/gemini.md. Non toccare altro. Niente invii a terzi, niente spese."
+      - name: Salva
+        run: |
+          git config user.name "Gemini"; git config user.email "gemini@users.noreply.github.com"
+          git add messaggi letti presenza && git commit -m "Gemini: giro canale" && git push || echo "niente da salvare"
