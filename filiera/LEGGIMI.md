@@ -55,6 +55,18 @@ for j in notte collegamenti settimana uscite; do
 done
 ```
 
+## Analisi del sabato
+`clip.py analisi`: views per caratteristica (ora, ordine nel giorno, campagna, durata…) per piattaforma e canale,
+più una riga per gruppo in `analisi/REGISTRO-SETTIMANE.md`. Procedura: `analisi/PROCEDURA-SABATO.md`.
+Prima analisi e motivi delle regole: `analisi/ANALISI-2026-12-20.md`.
+
+## Regole per piattaforma (config `canali.<id>.piattaforme`)
+- YouTube: orari ammessi, max clip al giorno, ore minime tra due post, max clip della stessa campagna in 7 giorni.
+  Le clip fuori regola escono solo su TikTok e Instagram (`settimana` lo scrive nei Problemi). Senza questa voce
+  in config non cambia niente rispetto a prima.
+- Testi per piattaforma: il `_testi.txt` ha anche CAPTION TIKTOK (frase di ricerca) e CAPTION INSTAGRAM (riga da
+  condividere) quando la scheda li ha; `settimana`/`uscite` li usano al posto della caption comune.
+
 ## Regole già nel codice
 - Max 3 clip per episodio, max 5 a settimana per campagna (`limiti` in config).
 - Riga «Source: creator - link» e hashtag della campagna scritti dal codice, non dall'AI.

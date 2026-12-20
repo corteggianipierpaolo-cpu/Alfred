@@ -57,7 +57,8 @@ def lavora(c, ordine, schede=None, dal=None):
         s.setdefault("canale", canale_id)
         s["_campagna"] = ordine["campagna"]
         if s.get("_s") is None:                       # scheda scritta a mano/da Claude: tempi sui confini delle parole
-            scegli.aggiusta_tempi(s, dati["parole"])
+            scegli.aggiusta_tempi(s, dati["parole"], c.get("limiti", {}).get("durata_min", 22),
+                                  c.get("limiti", {}).get("durata_max", 48))
         giorno, ora = uscite.prossimo_posto(c, ordine, canale_id, dal)
         if not giorno:
             log(c, f"{s['id']}: nessun posto libero o limiti raggiunti, mi fermo")
@@ -185,6 +186,11 @@ def cmd_uscite(c, a):
     settimana.esci(c, a.davvero)
 
 
+def cmd_analisi(c, a):
+    from clipper import analisi
+    print(analisi.analizza(c))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--config", default=str(Path(__file__).resolve().parent / "config.json"))
@@ -198,6 +204,7 @@ def main():
             p.add_argument("--dal", help="primo giorno utile AAAA-MM-GG (default: domani)")
     sub.add_parser("notte")
     sub.add_parser("collegamenti")
+    sub.add_parser("analisi", help="sabato: views per caratteristica e registro settimane")
     p = sub.add_parser("settimana")
     p.add_argument("--davvero", action="store_true", help="carica davvero (senza: solo prova e resoconto)")
     p.add_argument("--da", help="domenica di inizio AAAA-MM-GG")
@@ -208,7 +215,7 @@ def main():
     c = carica_config(a.config)
     {"stato": cmd_stato, "trascrivi": cmd_trascrivi, "scegli": cmd_scegli, "monta": cmd_monta,
      "notte": cmd_notte, "collegamenti": cmd_collegamenti, "settimana": cmd_settimana,
-     "uscite": cmd_uscite}[a.cmd](c, a)
+     "uscite": cmd_uscite, "analisi": cmd_analisi}[a.cmd](c, a)
 
 
 if __name__ == "__main__":

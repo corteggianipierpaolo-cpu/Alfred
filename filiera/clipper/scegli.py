@@ -56,6 +56,10 @@ def completa(c, ordine, m, n):
         "gancio": m.get("gancio", "").strip(), "titolo_tiktok_ig": m.get("titolo_tiktok_ig", "").strip(),
         "titolo_youtube": m.get("titolo_youtube", "").strip(),
         "caption": f"{m.get('caption_frase', '').strip()}\n\nSource: {ordine.get('creator', '')} - {link}",
+        "caption_tiktok": (f"{m.get('frase_ricerca', '').strip()}\n\nSource: {ordine.get('creator', '')} - {link}"
+                           if m.get("frase_ricerca") else ""),
+        "caption_instagram": (f"{m.get('caption_frase', '').strip()}\n{m.get('riga_condivisione', '').strip()}"
+                              f"\n\nSource: {ordine.get('creator', '')} - {link}" if m.get("riga_condivisione") else ""),
         "hashtag": tag, "copertina_testo": m.get("copertina_testo", "").strip(),
         "copertina_formato": m.get("copertina_formato", "TITOLO"), "senza_firma": bool(camp.get("senza_firma")),
         "controlli": {"permesso": "ok" if camp.get("permesso") else "da verificare",
@@ -78,9 +82,11 @@ def scegli(c, ordine, dati, quanti=3):
             prompt = modello.format(canale_nome=canale.get("nome", camp["canale"]), creator=ordine.get("creator", ""),
                                     campagna=camp["nome"], quanti=2, trascrizione=testo,
                                     note_campagna=("- Campaign rules: " + camp["regole"]) if camp.get("regole") else "")
+            lim = c.get("limiti", {})
             for m in chiedi_ollama(c, prompt):
                 try:
-                    candidati.append(aggiusta_tempi(m, dati["parole"]))
+                    candidati.append(aggiusta_tempi(m, dati["parole"], lim.get("durata_min", 22),
+                                                    lim.get("durata_max", 48)))
                 except (KeyError, ValueError, IndexError):
                     pass
         t += finestra
