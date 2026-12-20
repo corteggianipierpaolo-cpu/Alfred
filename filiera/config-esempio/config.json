@@ -13,7 +13,10 @@
   "finestra_minuti": 8,
   "limiti": {
     "per_episodio": 3,
-    "per_settimana_campagna": 5
+    "per_settimana_campagna": 5,
+    "durata_min": 22,
+    "durata_max": 40,
+    "_nota": "Dati 20/12: su YouTube BR le clip di 25-32 s hanno mediana 145 views (n=24), quelle sopra 40 s 42 (n=10). Vedi analisi/ANALISI-2026-12-20.md"
   },
   "copertina_spostamento": 420,
   "google_sheet": {
@@ -48,6 +51,36 @@
         "content_rewards": {
           "profilo_chrome": "~/Claude/chrome-cr/buildroom"
         }
+      },
+      "piattaforme": {
+        "youtube": {
+          "orari": [
+            "13:00",
+            "23:00"
+          ],
+          "max_al_giorno": 2,
+          "ore_min_tra_post": 6,
+          "max_campagna_7g": 3,
+          "_perche": "BR 15-23/11: 13:00 mediana 455 (n=7), 23:00 932 (n=8), 17:00 ~110 (n=6). Stessa campagna: 0 clip nei 7 giorni prima = 444, 11+ = 76."
+        },
+        "tiktok": {
+          "orari": [
+            "13:00",
+            "17:00",
+            "23:00"
+          ],
+          "max_al_giorno": 3,
+          "_perche": "TikTok non frena i doppioni: clip First Press 600-1.766 views mentre su YouTube facevano 0-1."
+        },
+        "instagram": {
+          "orari": [
+            "13:00",
+            "23:00"
+          ],
+          "max_al_giorno": 2,
+          "etichetta_partnership": true,
+          "_perche": "IG fermo a 118-173 views su 12 reel: possibile account «aggregatore» (regola IG 30/04/2026). Meno reel, sempre etichetta partnership retribuita e riga da condividere."
+        }
       }
     },
     "getaway": {
@@ -75,6 +108,35 @@
         },
         "content_rewards": {
           "profilo_chrome": "~/Claude/chrome-cr/getaway"
+        }
+      },
+      "piattaforme": {
+        "youtube": {
+          "orari": [
+            "13:00"
+          ],
+          "max_al_giorno": 1,
+          "ore_min_tra_post": 12,
+          "max_campagna_7g": 3,
+          "_perche": "Prespawn 16-19/12: clip delle 13:00 709/340/431, quelle delle 23:00 1-3 views (4 su 4)."
+        },
+        "tiktok": {
+          "orari": [
+            "13:00",
+            "17:00",
+            "23:00"
+          ],
+          "max_al_giorno": 3,
+          "_perche": "TikTok non frena i doppioni: clip First Press 600-1.766 views mentre su YouTube facevano 0-1."
+        },
+        "instagram": {
+          "orari": [
+            "13:00",
+            "23:00"
+          ],
+          "max_al_giorno": 2,
+          "etichetta_partnership": true,
+          "_perche": "IG fermo a 118-173 views su 12 reel: possibile account «aggregatore» (regola IG 30/04/2026). Meno reel, sempre etichetta partnership retribuita e riga da condividere."
         }
       }
     }
@@ -117,5 +179,13 @@
     }
   },
   "coda_invii_cr": "~/Claude/ai-command-center/divisions/clipping/dati/coda_invii_cr.json",
-  "_account": "Token e profili Chrome stanno FUORI dal repo. instagram.token_file = JSON {access_token, ig_user_id}. canale_id = id UC... del canale YouTube (controllo anti-errore)."
+  "_account": "Token e profili Chrome stanno FUORI dal repo. instagram.token_file = JSON {access_token, ig_user_id}. canale_id = id UC... del canale YouTube (controllo anti-errore).",
+  "analisi": {
+    "profili_views": {
+      "buildroom": "~/Claude/ai-command-center/divisions/clipping/dati/profili.json",
+      "getaway": "~/Claude/ai-command-center/divisions/clipping/canali/getaway/dati/profili.json"
+    },
+    "registro_settimane": "~/Claude/alfred/filiera/analisi/REGISTRO-SETTIMANE.md",
+    "min_campione": 5
+  }
 }

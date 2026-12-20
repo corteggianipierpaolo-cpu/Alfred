@@ -14,7 +14,15 @@ def scrivi_testi(path, s, giorno, ora, camp):
     righe += [f"- {k}: {v}" for k, v in piat.items()]
     righe += ["", f"GANCIO: {s['gancio']}", "", "TITOLO YOUTUBE:", s["titolo_youtube"], "",
               "TITOLO TIKTOK / INSTAGRAM:", s["titolo_tiktok_ig"], "",
-              "CAPTION (da copiare):", s["caption"], "", " ".join(s["hashtag"]), "",
+              "CAPTION (da copiare):", s["caption"], "", " ".join(s["hashtag"]), ""]
+    # versioni per piattaforma (regole 20/12): TikTok con parole che la gente cerca, Instagram con riga da condividere
+    if s.get("caption_tiktok"):
+        righe += ["CAPTION TIKTOK:", s["caption_tiktok"], "", " ".join(s["hashtag"]), ""]
+    if s.get("caption_instagram"):
+        righe += ["CAPTION INSTAGRAM:", s["caption_instagram"], "", " ".join(s["hashtag"]), ""]
+    if str(camp.get("piattaforme", {}).get("Instagram", "")).startswith("pagata"):
+        righe += ["NOTA INSTAGRAM: attivare l'etichetta «partnership retribuita» (campagna con permesso).", ""]
+    righe += [
               f"FONTE: {s['creator']} · {s['fonte_link']} · {s['inizio']}-{s['fine']}",
               f"MOTIVO: {s.get('motivo', '')}",
               f"CONTROLLO AUTOMATICO {dt.datetime.now():%d/%m %H:%M}: superato. Da guardare prima di programmare."]

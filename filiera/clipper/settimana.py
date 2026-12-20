@@ -59,12 +59,36 @@ def leggi_clip(c, mp4):
     giorno = dt.date.fromisoformat(mp4.parent.name)
     quando = dt.datetime.combine(giorno, dt.time(int(ora[:2]), int(ora[3:])), TZ)
     capt = _voce(sez, "CAPTION")
+    capt_ig = _voce(sez, "CAPTION INSTAGRAM") or capt         # versione per piattaforma, se c'è
+    capt_tt = _voce(sez, "CAPTION TIKTOK") or capt
     return {"mp4": mp4, "copertina": cop, "testi": testi if testi.exists() else None, "giorno": giorno, "ora": ora,
             "quando": quando, "canale": can_id, "codice": m.group(3) + m.group(4), "campagna": camp,
             "piattaforme": {k: piat.get(k, True) for k in ("youtube", "instagram", "tiktok")},
             "titolo_yt": _voce(sez, "TITOLO YOUTUBE").splitlines()[0] if _voce(sez, "TITOLO YOUTUBE") else "",
             "titolo_tt": _voce(sez, "TITOLO TIKTOK").splitlines()[0] if _voce(sez, "TITOLO TIKTOK") else "",
-            "caption": capt, "hashtag": re.findall(r"#\w+", capt)}
+            "caption": capt, "caption_ig": capt_ig, "caption_tt": capt_tt, "hashtag": re.findall(r"#\w+", capt)}
+
+
+def regola_piattaforma(c, x, piattaforma, accettate):
+    """Regole per piattaforma da config (canali.<id>.piattaforme.<p>): orari, max al giorno, ore tra due post,
+    max clip della stessa campagna in 7 giorni. Ritorna None se va bene, altrimenti il motivo.
+    Senza regole in config non blocca nulla (comportamento di prima)."""
+    r = c["canali"].get(x["canale"], {}).get("piattaforme", {}).get(piattaforma)
+    if not r:
+        return None
+    if r.get("orari") and x["ora"] not in r["orari"]:
+        return f"orario {x['ora']} non usato su {piattaforma} (orari {', '.join(r['orari'])})"
+    stesso = [y for y in accettate if y["canale"] == x["canale"]]
+    if sum(1 for y in stesso if y["giorno"] == x["giorno"]) >= r.get("max_al_giorno", 99):
+        return f"già {r['max_al_giorno']} clip quel giorno su {piattaforma}"
+    ore = r.get("ore_min_tra_post")
+    if ore and any(abs((x["quando"] - y["quando"]).total_seconds()) < ore * 3600 for y in stesso):
+        return f"meno di {ore} ore dal post precedente su {piattaforma}"
+    n = r.get("max_campagna_7g")
+    if n and x["campagna"] and sum(1 for y in stesso if y["campagna"] == x["campagna"]
+                                   and 0 <= (x["quando"] - y["quando"]).days < 7) >= n:
+        return f"già {n} clip di {x['campagna']} in 7 giorni su {piattaforma}"
+    return None
 
 
 def stato(clip):
@@ -114,6 +138,19 @@ def programma(c, da=None, a=None, davvero=False):
                     buchi.append((g, ora, cid))
     adesso = dt.datetime.now(TZ)
     tiktok, fatti, problemi = [], [], []
+    accettate = {"youtube": [], "instagram": [], "tiktok": []}
+    clip.sort(key=lambda x: x["quando"])
+    for x in clip:
+        st0 = stato(x)[1]
+        for p in accettate:                                  # regole per piattaforma (config): dove non va, si toglie
+            if x["piattaforme"][p] and p not in st0:
+                motivo = regola_piattaforma(c, x, p, accettate[p])
+                if motivo:
+                    x["piattaforme"][p] = False
+                    problemi.append(f"{x['codice']} {x['giorno']:%d/%m} {x['ora']}: niente {p} ({motivo})")
+                    continue
+            if x["piattaforme"][p]:
+                accettate[p].append(x)
     for x in clip:
         f, st = stato(x)
         acc = c["canali"].get(x["canale"], {}).get("account", {})
@@ -182,7 +219,7 @@ def resoconto(c, da, a, clip, buchi, esiti, fatti, problemi, manuali, davvero):
     for piat, x in sorted(manuali, key=lambda t: t[1]["quando"]):
         r += [f"### {piat} · {GIORNI[x['giorno'].weekday()]} {x['giorno']:%d/%m} {x['ora']} · {x['canale']} {x['codice']}",
               f"- video: `{x['mp4']}`", f"- copertina: `{x['copertina']}`", f"- titolo: {x['titolo_tt']}",
-              "- caption:", "```", x["caption"], "```"]
+              "- caption:", "```", x["caption_tt"] if piat == "TikTok" else x["caption_ig"], "```"]
     out = c["cartella_lavoro"] / f"SETTIMANA-{da:%Y-%m-%d}.md"
     out.write_text("\n".join(r) + "\n", encoding="utf-8")
     log(c, f"settimana {da}–{a}: {len(clip)} clip, {len(buchi)} vuoti, {len(problemi)} problemi -> {out.name}")
@@ -203,7 +240,7 @@ def esci(c, davvero=True):
         elif davvero:
             try:
                 acc = c["canali"][x["canale"]]["account"]["instagram"]
-                mid, link = pubblica.instagram(acc, x["mp4"], f"{x['titolo_tt']}\n\n{x['caption']}")
+                mid, link = pubblica.instagram(acc, x["mp4"], f"{x['titolo_tt']}\n\n{x['caption_ig']}")
                 ig.update({"stato": "pubblicata", "id": mid, "url": link, "ora": adesso.isoformat(timespec="minutes")})
                 accoda_cr(c, x, "instagram", link)
                 uscite.aggiorna_registro(c, x["giorno"], x["ora"], x["codice"], "Instagram", "pubblicato", link)
