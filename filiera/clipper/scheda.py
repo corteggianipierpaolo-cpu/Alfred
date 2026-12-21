@@ -38,6 +38,30 @@ def frasi_esempi(path):
     return out
 
 
+UNITA = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen "
+                                     "fourteen fifteen sixteen seventeen eighteen nineteen".split())}
+DECINE = {w: (i + 2) * 10 for i, w in enumerate("twenty thirty forty fifty sixty seventy eighty ninety".split())}
+SCALE = {"hundred": 100, "thousand": 1000, "million": 1000000, "billion": 1000000000}
+
+
+def numeri_a_parole(testo):
+    """Numeri detti a parole nella trascrizione («three», «twenty five», «two million») -> cifre."""
+    out, parole = set(), re.findall(r"[a-z]+", testo.lower())
+    for i, w in enumerate(parole):
+        if w in UNITA or w in DECINE:
+            v = UNITA.get(w, DECINE.get(w))
+            if w in DECINE and i + 1 < len(parole) and parole[i + 1] in UNITA and UNITA[parole[i + 1]] < 10:
+                v += UNITA[parole[i + 1]]
+                out.add(str(v))
+                nxt = parole[i + 2] if i + 2 < len(parole) else ""
+            else:
+                out.add(str(v))
+                nxt = parole[i + 1] if i + 1 < len(parole) else ""
+            if nxt in SCALE:
+                out.add(str(v * SCALE[nxt]))
+    return out
+
+
 def numeri(testo):
     return set(re.findall(r"\d+(?:[.,]\d+)?", testo))
 
@@ -76,6 +100,8 @@ def controlla(s, esempi=set(), trascrizione=None, min_s=20, max_s=50):
                 err.append(f"{k} sembra in italiano")
             if s[k].strip().lower() in esempi:
                 err.append(f"{k} copiato dagli esempi")
+        if not s["caption"].lower().split("source:")[0].strip():
+            err.append("caption vuota (c'è solo la riga Source)")
         if "source:" not in s["caption"].lower():
             err.append("caption senza riga Source")
         if "paid partnership" in s["caption"].lower():
@@ -91,7 +117,7 @@ def controlla(s, esempi=set(), trascrizione=None, min_s=20, max_s=50):
         if s["copertina_formato"] == "NUMERO" and not numeri(s["copertina_testo"]):
             err.append("formato NUMERO senza numero")
         if trascrizione is not None:
-            tn = numeri(trascrizione)
+            tn = numeri(trascrizione) | numeri_a_parole(trascrizione)
             for k in ("gancio", "titolo_tiktok_ig", "titolo_youtube", "copertina_testo"):
                 extra = numeri(s[k]) - tn
                 if extra:
