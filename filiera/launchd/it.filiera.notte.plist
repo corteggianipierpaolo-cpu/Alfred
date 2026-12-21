@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Filiera clip: ogni notte alle 23:30 lavora tutti gli ordini in coda/. Sostituire UTENTE e i percorsi. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>it.filiera.notte</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/UTENTE/Claude/filiera/.venv/bin/python</string>
+    <string>/Users/UTENTE/Claude/filiera/clip.py</string>
+    <string>notte</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict><key>PATH</key><string>/opt/homebrew/bin:/usr/bin:/bin</string></dict>
+  <key>StartCalendarInterval</key>
+  <dict><key>Hour</key><integer>23</integer><key>Minute</key><integer>30</integer></dict>
+  <key>StandardOutPath</key><string>/Users/UTENTE/Claude/filiera-dati/notte.log</string>
+  <key>StandardErrorPath</key><string>/Users/UTENTE/Claude/filiera-dati/notte.log</string>
+</dict>
+</plist>

@@ -1,0 +1,121 @@
+{
+  "_leggimi": "Configurazione di UN cliente. Il codice non cambia tra clienti: cambia solo questo file. Niente password qui.",
+  "cartella_lavoro": "~/Claude/filiera-dati",
+  "da_programmare": "~/Claude/clipping/DA-PROGRAMMARE",
+  "whisper": "small.en",
+  "lingua_fonte": "en",
+  "ollama": {
+    "url": "http://localhost:11434",
+    "modello": "qwen3.5:9b",
+    "temperatura": 0.4,
+    "contesto": 16384
+  },
+  "finestra_minuti": 8,
+  "limiti": {
+    "per_episodio": 3,
+    "per_settimana_campagna": 5
+  },
+  "copertina_spostamento": 420,
+  "google_sheet": {
+    "id": "",
+    "token": "~/Claude/.secrets/sheets_token.json",
+    "foglio": "Registro"
+  },
+  "canali": {
+    "buildroom": {
+      "nome": "The Build Room",
+      "nome_file": "buildroom",
+      "tema": "buildroom",
+      "orari": [
+        "13:00",
+        "17:00",
+        "23:00"
+      ],
+      "font_ass": "Poppins Black",
+      "colore_parola": "FFE600",
+      "zoom_max": 1.1,
+      "account": {
+        "youtube": {
+          "token": "~/Claude/ai-command-center/divisions/clipping/secrets/youtube_token.json",
+          "canale_id": ""
+        },
+        "instagram": {
+          "token_file": "~/Claude/.secrets/meta_buildroom.json"
+        },
+        "tiktok": {
+          "profilo_chrome": "~/Claude/chrome-tiktok/buildroom"
+        },
+        "content_rewards": {
+          "profilo_chrome": "~/Claude/chrome-cr/buildroom"
+        }
+      }
+    },
+    "getaway": {
+      "nome": "Prespawn Clips",
+      "nome_file": "prespawn",
+      "tema": "getaway",
+      "orari": [
+        "13:00",
+        "17:00",
+        "23:00"
+      ],
+      "font_ass": "Chakra Petch",
+      "colore_parola": "C8FF2E",
+      "zoom_max": 1.1,
+      "account": {
+        "youtube": {
+          "token": "~/Claude/ai-command-center/divisions/clipping/secrets/getaway/youtube.json",
+          "canale_id": ""
+        },
+        "instagram": {
+          "token_file": "~/Claude/.secrets/meta_prespawn.json"
+        },
+        "tiktok": {
+          "profilo_chrome": "~/Claude/chrome-tiktok/getaway"
+        },
+        "content_rewards": {
+          "profilo_chrome": "~/Claude/chrome-cr/getaway"
+        }
+      }
+    }
+  },
+  "campagne": {
+    "gurudev": {
+      "nome": "Gurudev",
+      "canale": "buildroom",
+      "sigla": "G",
+      "permesso": true,
+      "hashtag": [
+        "#artofliving",
+        "#Gurudev",
+        "#SriSri"
+      ],
+      "piattaforme": {
+        "TikTok": "NO (vietato dalla campagna)",
+        "Instagram": "pagata",
+        "YouTube": "pagata"
+      },
+      "cr_id": "cfdca3fe-26df-4679-bae7-7ed4542a2703"
+    },
+    "turok": {
+      "nome": "Turok: Origins",
+      "canale": "getaway",
+      "sigla": "T",
+      "permesso": true,
+      "hashtag": [
+        "#turok",
+        "#dinohunter",
+        "#gaming"
+      ],
+      "regole": "Gameplay or streamer reaction to Turok only.",
+      "piattaforme": {
+        "TikTok": "pagata",
+        "Instagram": "pagata",
+        "YouTube": "pagata"
+      },
+      "cr_id": ""
+    }
+  },
+  "coda_invii_cr": "~/Claude/ai-command-center/divisions/clipping/dati/coda_invii_cr.json",
+  "_account": "Token e profili Chrome stanno FUORI dal repo. instagram.token_file = JSON {access_token, ig_user_id}. canale_id = id UC... del canale YouTube (controllo anti-errore)."
+}

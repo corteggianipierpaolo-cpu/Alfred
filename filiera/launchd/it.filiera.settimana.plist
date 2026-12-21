@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Regola del sabato: ogni sabato alle 10:00 programma la settimana da domenica a sabato. -->
+<plist version="1.0"><dict>
+  <key>Label</key><string>it.filiera.settimana</string>
+  <key>ProgramArguments</key><array>
+    <string>/Users/UTENTE/Claude/filiera/.venv/bin/python</string>
+    <string>/Users/UTENTE/Claude/filiera/clip.py</string><string>settimana</string><string>--davvero</string></array>
+  <key>EnvironmentVariables</key><dict><key>PATH</key><string>/opt/homebrew/bin:/usr/bin:/bin</string></dict>
+  <key>StartCalendarInterval</key><dict><key>Weekday</key><integer>6</integer><key>Hour</key><integer>10</integer><key>Minute</key><integer>0</integer></dict>
+  <key>StandardOutPath</key><string>/Users/UTENTE/Claude/filiera-dati/settimana.log</string>
+  <key>StandardErrorPath</key><string>/Users/UTENTE/Claude/filiera-dati/settimana.log</string>
+</dict></plist>
